@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ft_onion - Hidden Service</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 800px;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #00ff00;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        .onion {
+            font-size: 5em;
+            margin: 30px 0;
+        }
+        .terminal {
+            font-size: 1.1em;
+            margin-top: 20px;
+            white-space: pre-line;
+        }
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            background: #00ff00;
+            animation: blink 0.6s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            background: transparent;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #00ff0010;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="onion">🧅</div>
+        <h1>ft_onion Hidden Service</h1>
+
+        <div class="terminal" id="typing"></div>
+
+        <button onclick="reveal()">Reveal Secret</button>
+
+        <p id="secret" style="display:none; margin-top:20px; font-size:1.3em;">🔐 Privacy is a right, not a privilege.</p>
+    </div>
+
+    <script>
+        const text = "Establishing secure circuit...\nVerifying anonymity...\nConnection Stable.\n\nWelcome traveler.";
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                document.getElementById('typing').innerHTML = text.substring(0, i) + '<span class="cursor"></span>';
+                i++;
+                setTimeout(type, 45);
+            } else {
+                document.getElementById('typing').innerHTML = text + '<span class="cursor"></span>';
+            }
+        }
+        type();
+
+        function reveal() {
+            document.getElementById('secret').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

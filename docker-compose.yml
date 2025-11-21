@@ -1,0 +1,13 @@
+services:
+  ft_onion:
+    build: .
+    container_name: ft_onion
+    ports:
+      - "8080:80"
+      - "4243:4242"
+    volumes:
+      - tor_data:/var/lib/tor/hidden_service
+    restart: unless-stopped
+
+volumes:
+  tor_data: {}

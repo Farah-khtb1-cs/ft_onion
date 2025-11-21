@@ -1,0 +1,13 @@
+# Minimal torrc for a containerized hidden service
+# Do not include unknown directives like "docker"
+
+# Log to stdout/stderr (Tor default goes to syslog; but okay to keep it simple)
+Log notice stdout
+
+# Do not daemonize — we start tor as foreground in start.sh via exec
+RunAsDaemon 0
+
+# Hidden service configuration
+HiddenServiceDir /var/lib/tor/hidden_service/
+HiddenServicePort 80 127.0.0.1:80
+HiddenServicePort 4242 127.0.0.1:4242

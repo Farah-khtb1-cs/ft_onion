@@ -1,0 +1,9 @@
+# Minimal sshd_config for the piscine validation (not for production)
+Port 4242
+PermitRootLogin yes
+PasswordAuthentication yes
+ChallengeResponseAuthentication no
+UsePAM yes
+X11Forwarding no
+PrintMotd no
+Subsystem sftp /usr/lib/openssh/sftp-server
